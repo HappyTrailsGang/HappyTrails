@@ -20,3 +20,6 @@ npm-debug.*
 
 expo-env.d.ts
 # @end expo-cli
+
+# test coverage output (regenerate with jest --coverage)
+coverage/
