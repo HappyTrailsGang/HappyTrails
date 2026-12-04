@@ -30,6 +30,9 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
+    "prettier": "3.10.2",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -38,7 +41,13 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
-  "private": true
+  "private": true,
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
+  }
 }

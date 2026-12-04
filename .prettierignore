@@ -1,0 +1,17 @@
+# Dependencies & lockfiles
+node_modules/
+package-lock.json
+bun.lock
+
+# Expo / build output
+.expo/
+dist/
+web-build/
+build/
+
+# Generated native folders (Continuous Native Generation)
+ios/
+android/
+
+# Test output
+coverage/
