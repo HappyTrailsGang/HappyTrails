@@ -1,14 +1,20 @@
-import { Text, View, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <AppText>Edit src/app/index.tsx to edit this screen.</AppText>
+      <Link href="/profile" style={styles.link}>
+        Go to Profile
+      </Link>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  link: {
+    fontFamily: fonts.regular,
+  },
   container: {
     flex: 1,
     alignItems: 'center',
