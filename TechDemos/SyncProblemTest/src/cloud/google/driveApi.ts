@@ -68,7 +68,7 @@ export async function uploadFile(accessToken: string, input: UploadInput): Promi
         'X-Upload-Content-Length': String(file.size),
       },
       body: JSON.stringify(metadata),
-    }
+    },
   );
   checkResponse(sessionResponse, 'Starting the upload');
 

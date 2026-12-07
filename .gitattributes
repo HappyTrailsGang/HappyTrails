@@ -1,0 +1,10 @@
+# Normalize line endings to LF for everyone (matches Prettier's default endOfLine)
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ttf binary
+*.otf binary

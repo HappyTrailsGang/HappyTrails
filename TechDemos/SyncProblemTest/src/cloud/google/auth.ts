@@ -51,7 +51,7 @@ export function toCloudError(error: unknown, fallbackMessage: string): CloudErro
         return new CloudError(
           'MISCONFIGURED',
           'Google sign-in is misconfigured (check client ID and SHA-1)',
-          error
+          error,
         );
     }
   }
@@ -69,7 +69,10 @@ export function getSignedInAccount(): CloudAccount | null {
 }
 
 /** Interactive sign-in followed by the Drive consent screen. */
-export async function signIn(): Promise<{ account: CloudAccount; accessToken: string }> {
+export async function signIn(): Promise<{
+  account: CloudAccount;
+  accessToken: string;
+}> {
   try {
     ensureConfigured();
     await GoogleOneTapSignIn.checkPlayServices();
@@ -84,7 +87,10 @@ export async function signIn(): Promise<{ account: CloudAccount; accessToken: st
       throw new CloudError('PERMISSION_DENIED', 'Google Drive access was not granted');
     }
 
-    return { account: toAccount(response.data.user), accessToken: authorization.accessToken };
+    return {
+      account: toAccount(response.data.user),
+      accessToken: authorization.accessToken,
+    };
   } catch (error) {
     throw toCloudError(error, 'Unable to sign in to Google');
   }

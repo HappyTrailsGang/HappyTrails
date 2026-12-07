@@ -37,12 +37,21 @@ export function CloudProvider({ storage, children }: CloudProviderProps) {
       return;
     }
     let isActive = true;
-    storage.restoreSession().then((restored) => {
-      if (isActive) {
-        setAccount(restored);
-        setStatus(restored ? 'connected' : 'disconnected');
-      }
-    });
+    storage.restoreSession().then(
+      (restored) => {
+        if (isActive) {
+          setAccount(restored);
+          setStatus(restored ? 'connected' : 'disconnected');
+        }
+      },
+      () => {
+        // A failed restore just means the user has to connect interactively.
+        if (isActive) {
+          setAccount(null);
+          setStatus('disconnected');
+        }
+      },
+    );
     return () => {
       isActive = false;
     };
@@ -81,8 +90,9 @@ export function CloudProvider({ storage, children }: CloudProviderProps) {
     providerName: storage?.displayName ?? null,
     connect,
     disconnect,
-    uploadFile: (input) => (storage ? storage.uploadFile(input) : notSupported()),
-    listFiles: () => (storage ? storage.listFiles() : notSupported()),
+    // async so the unsupported case rejects instead of throwing synchronously.
+    uploadFile: async (input) => (storage ? storage.uploadFile(input) : notSupported()),
+    listFiles: async () => (storage ? storage.listFiles() : notSupported()),
   };
 
   return <CloudContext value={value}>{children}</CloudContext>;
