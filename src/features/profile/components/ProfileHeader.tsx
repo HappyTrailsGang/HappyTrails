@@ -1,7 +1,7 @@
-import { Image as ExpoImage } from 'expo-image';
-import { Image, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { fonts } from '@/constants/fonts';
+import { Image as ExpoImage } from 'expo-image';
+import { Image, StyleSheet, View } from 'react-native';
 import type { Profile } from '../types';
 import HeaderCurve, { CURVE_HEIGHT } from './HeaderCurve';
 
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     width: AVATAR_SIZE,
     height: AVATAR_SIZE,
     borderRadius: AVATAR_SIZE / 2,
-    borderWidth: 4,
+    borderWidth: 2,
     borderColor: 'white',
     resizeMode: 'cover',
   },
