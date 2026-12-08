@@ -14,11 +14,7 @@ export function isSuccessResponse(response: { type: string }) {
 }
 
 export function isErrorWithCode(error: unknown) {
-  return (
-    error instanceof Error &&
-    'code' in error &&
-    typeof error.code === 'string'
-  );
+  return error instanceof Error && 'code' in error && typeof error.code === 'string';
 }
 
 export const statusCodes = {

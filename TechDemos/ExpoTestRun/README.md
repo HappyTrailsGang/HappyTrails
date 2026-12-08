@@ -4,6 +4,7 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 For our purposes, this should be seen as a demo of how we'll run our development environment.
 
 ## Get started
+
 1. Get your phone ready
 
 Install Expo Go from your app-store of choice. Make an account. For local development, we shouldn't even need to be part of the same org AFAIK.
@@ -21,4 +22,3 @@ Install Expo Go from your app-store of choice. Make an account. For local develo
    ```
 
 You should see a big QR code appear. Scan it with your phone. You're in!
-

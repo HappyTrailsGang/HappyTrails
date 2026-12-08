@@ -22,23 +22,20 @@ export default function ImageDemo() {
 
       {image && (
         <>
-          <Image
-            source={{ uri: image.uri }}
-            style={styles.preview}
-          />
+          <Image source={{ uri: image.uri }} style={styles.preview} />
 
           <Text>{image.fileName ?? 'Unknown filename'}</Text>
           <Text>
             {image.width} × {image.height}
           </Text>
-        <TextInput
+          <TextInput
             style={styles.textBox}
             placeholder="Write something about this photo..."
             value={note}
             onChangeText={setNote}
             multiline
           />
-          </>
+        </>
       )}
     </View>
   );

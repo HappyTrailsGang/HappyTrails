@@ -5,21 +5,13 @@ export default function HomeScreen() {
     <View style={styles.container}>
       <Text style={styles.title}>Expo Demo</Text>
 
-      <Text>
-        I'm running on {Platform.OS}.
-      </Text>
+      <Text>I'm running on {Platform.OS}.</Text>
 
-      {Platform.OS === 'ios' && (
-        <Text>Steve Jobs is proud of you!</Text>
-      )}
+      {Platform.OS === 'ios' && <Text>Steve Jobs is proud of you!</Text>}
 
-      {Platform.OS === 'android' && (
-        <Text>I sense the presence of an android user</Text>
-      )}
+      {Platform.OS === 'android' && <Text>I sense the presence of an android user</Text>}
 
-      {Platform.OS === 'web' && (
-        <Text>Hi, grandma! How's the new computer working?</Text>
-      )}
+      {Platform.OS === 'web' && <Text>Hi, grandma! How's the new computer working?</Text>}
     </View>
   );
 }

@@ -6,7 +6,9 @@ import { StyleSheet, View } from 'react-native';
 import * as sLite from './db/sqlite';
 
 export default function App() {
-  useEffect(() => {sLite.init();}, []);
+  useEffect(() => {
+    sLite.init();
+  }, []);
 
   const id = useNativeState('');
   const email = useNativeState('');
@@ -16,37 +18,40 @@ export default function App() {
     <View style={styles.container}>
       <Host matchContents>
         <Column spacing={8}>
-          <TextInput 
+          <TextInput
             value={id}
-            accessibilityLabel='User ID'
-            autoCapitalize='none'
+            accessibilityLabel="User ID"
+            autoCapitalize="none"
             autoCorrect={false}
-            placeholder='MyUserID'
-            returnKeyType='next'/>
+            placeholder="MyUserID"
+            returnKeyType="next"
+          />
           <TextInput
             value={email}
-            accessibilityLabel='Email'
-            autoCapitalize='none'
+            accessibilityLabel="Email"
+            autoCapitalize="none"
             autoCorrect={false}
-            keyboardType='email-address'
-            placeholder='email@domain.com'
-            returnKeyType='next'/>
+            keyboardType="email-address"
+            placeholder="email@domain.com"
+            returnKeyType="next"
+          />
           <TextInput
             value={trailName}
-            accessibilityLabel='Username'
-            autoCapitalize='none'
+            accessibilityLabel="Username"
+            autoCapitalize="none"
             autoCorrect={false}
-            placeholder='MyUserName'
-            returnKeyType='done'/>
-          
+            placeholder="MyUserName"
+            returnKeyType="done"
+          />
+
           <Row>
-            <Button label='Delete' onPress={() => alert('Deleted')} />
+            <Button label="Delete" onPress={() => alert('Deleted')} />
             <Spacer flexible />
-            <Button label='Insert' onPress={() => alert('Inserted')} />
+            <Button label="Insert" onPress={() => alert('Inserted')} />
             <Spacer flexible />
-            <Button label='Update' onPress={() => alert('Updated')} />
+            <Button label="Update" onPress={() => alert('Updated')} />
             <Spacer flexible />
-            <Button label='Refresh' onPress={() => alert('Refreshed')} />
+            <Button label="Refresh" onPress={() => alert('Refreshed')} />
           </Row>
         </Column>
       </Host>
