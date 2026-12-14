@@ -183,7 +183,7 @@ Happy Trails is built by the HappyTrailsGang (List yourself and your responsibil
 - Ari: Cofounder, full-stack engineer, tech buck-stopper,
 - Indy: Project manager, coordinator, and general ensurer that the project moves forwarer
 - Rachel:
-- OC:
+- OC: UX/UI designer
 - James:
 - Will:
 
