@@ -1,4 +1,4 @@
-import { fontAssets } from '@/constants/fonts';
+import { fontAssets } from '@/constants';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';

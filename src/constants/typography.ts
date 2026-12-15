@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { fonts as Fonts } from './fonts';
+import { Fonts } from './fonts';
 
 export const Typography = {
   heading: StyleSheet.create({

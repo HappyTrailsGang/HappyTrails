@@ -1,4 +1,4 @@
-export const spacing = {
+export const Spacing = {
   s01: 4,
   s02: 6,
   s03: 8,

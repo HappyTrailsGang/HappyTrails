@@ -1,5 +1,5 @@
 import { AppText } from '@/components/AppText';
-import { fonts } from '@/constants/fonts';
+import { Fonts } from '@/constants';
 import { Image as ExpoImage } from 'expo-image';
 import { Image, StyleSheet, View } from 'react-native';
 import type { Profile } from '../types';
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   },
   logoText: {
     fontSize: 28,
-    fontFamily: fonts.bold,
+    fontFamily: Fonts.bold,
     color: 'white',
     marginTop: -8,
   },

@@ -1,5 +1,5 @@
 import { AppText } from '@/components/AppText';
-import { fonts } from '@/constants/fonts';
+import { Fonts } from '@/constants';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { Profile } from '../types';
 import { ProfileStats } from './ProfileStats';
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   },
   trailName: {
     fontSize: 24,
-    fontFamily: fonts.bold,
+    fontFamily: Fonts.bold,
     marginBottom: 10,
   },
   text: {
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
   },
   summaryBlurb: {
     fontSize: 12,
-    fontFamily: fonts.regular,
+    fontFamily: Fonts.regular,
     marginBottom: 20,
   },
   buttonHolder: {
@@ -70,6 +70,6 @@ const styles = StyleSheet.create({
   label: {
     color: '#000000',
     fontSize: 12,
-    fontFamily: fonts.semibold,
+    fontFamily: Fonts.semibold,
   },
 });

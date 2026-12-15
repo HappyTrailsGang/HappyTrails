@@ -1,5 +1,5 @@
 import { StyleSheet, Text, type TextProps } from 'react-native';
-import { fonts } from '@/constants/fonts';
+import { Fonts } from '@/constants';
 
 // Drop-in replacement for react-native's Text that applies the app's default font.
 // A fontFamily in `style` still overrides it.
@@ -8,5 +8,5 @@ export function AppText({ style, ...rest }: TextProps) {
 }
 
 const styles = StyleSheet.create({
-  base: { fontFamily: fonts.regular },
+  base: { fontFamily: Fonts.regular },
 });

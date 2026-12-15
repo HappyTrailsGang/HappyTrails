@@ -1,5 +1,5 @@
 import { AppText } from '@/components/AppText';
-import { fonts } from '@/constants/fonts';
+import { Fonts } from '@/constants';
 import { StyleSheet, View } from 'react-native';
 import type { ProfileStatCounts } from '../types';
 
@@ -39,11 +39,11 @@ const styles = StyleSheet.create({
   },
   value: {
     fontSize: 16,
-    fontFamily: fonts.bold,
+    fontFamily: Fonts.bold,
     color: '#27364B',
   },
   label: {
-    fontFamily: fonts.regular,
+    fontFamily: Fonts.regular,
     color: '#4B5668',
   },
   divider: {

@@ -10,7 +10,7 @@ export const fontAssets = { Inter_400Regular, Inter_500Medium, Inter_600SemiBold
 
 // Use these instead of fontWeight: each weight is its own font family,
 // and fontWeight alone won't pick the right file on Android.
-export const fonts = {
+export const Fonts = {
   regular: 'Inter_400Regular',
   medium: 'Inter_500Medium',
   semibold: 'Inter_600SemiBold',
