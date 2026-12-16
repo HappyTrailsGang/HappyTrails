@@ -1,5 +1,5 @@
 import { AppText } from '@/components/AppText';
-import { Fonts } from '@/constants';
+import { Colors, Fonts, Spacing } from '@/constants';
 import { StyleSheet, View } from 'react-native';
 import type { ProfileStatCounts } from '../types';
 
@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 40,
+    paddingVertical: Spacing.s10,
   },
   statContainer: {
     flex: 1,
@@ -40,17 +40,17 @@ const styles = StyleSheet.create({
   value: {
     fontSize: 16,
     fontFamily: Fonts.bold,
-    color: '#27364B',
+    color: Colors.neutral.B800,
   },
   label: {
     fontFamily: Fonts.regular,
-    color: '#4B5668',
+    color: Colors.neutral.B600,
   },
   divider: {
     position: 'absolute',
     left: 0,
     width: 1,
     height: 34,
-    backgroundColor: '#DCE0E6',
+    backgroundColor: Colors.neutral.W400,
   },
 });

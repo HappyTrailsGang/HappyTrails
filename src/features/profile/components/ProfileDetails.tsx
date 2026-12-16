@@ -1,5 +1,5 @@
 import { AppText } from '@/components/AppText';
-import { Fonts } from '@/constants';
+import { Colors, Fonts, Spacing, Typography } from '@/constants';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { Profile } from '../types';
 import { ProfileStats } from './ProfileStats';
@@ -16,8 +16,10 @@ export default function ProfileDetails({ trailName, blurb, stats }: ProfileDetai
   }
   return (
     <View style={styles.container}>
-      <AppText style={styles.trailName}>{trailName}</AppText>
-      <AppText style={styles.summaryBlurb}>{blurb}</AppText>
+      <View style={{ alignItems: 'center', gap: Spacing.s02 }}>
+        <AppText style={styles.trailName}>{trailName}</AppText>
+        <AppText style={styles.summaryBlurb}>{blurb}</AppText>
+      </View>
       <View style={styles.buttonHolder}>
         <Pressable style={styles.button} onPress={onEdit} accessibilityRole="button">
           <AppText style={styles.label}>Edit Profile</AppText>
@@ -33,42 +35,42 @@ export default function ProfileDetails({ trailName, blurb, stats }: ProfileDetai
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: 20,
+    paddingBottom: Spacing.s06,
+    paddingTop: 0,
+    paddingHorizontal: Spacing.s10,
     alignItems: 'center',
-    gap: 8,
+    gap: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#E1E8F0',
+    borderBottomColor: Colors.neutral.W400,
   },
   trailName: {
-    fontSize: 24,
-    fontFamily: Fonts.bold,
-    marginBottom: 10,
-  },
-  text: {
-    fontSize: 16,
-    lineHeight: 24,
+    ...Typography.heading.h3,
+    marginBottom: Spacing.s02,
   },
   summaryBlurb: {
+    ...Typography.body.p2Reg,
     fontSize: 12,
-    fontFamily: Fonts.regular,
+    color: Colors.neutral.B700,
+    // TODO(figma): 20 is off the Spacing scale (s05 = 16, s06 = 24)
     marginBottom: 20,
   },
   buttonHolder: {
     flexDirection: 'row',
     alignSelf: 'stretch',
+    // TODO(figma): 20 is off the Spacing scale (s05 = 16, s06 = 24)
     gap: 20,
   },
   button: {
     flex: 1,
-    backgroundColor: '#FAFBFF',
+    backgroundColor: Colors.neutral.W100,
     borderWidth: 1,
-    borderColor: '#E1E8F0',
+    borderColor: Colors.neutral.W400,
     borderRadius: 12,
-    paddingVertical: 8,
+    paddingVertical: Spacing.s02,
     alignItems: 'center',
   },
   label: {
-    color: '#000000',
+    color: Colors.neutral.B900,
     fontSize: 12,
     fontFamily: Fonts.semibold,
   },

@@ -1,5 +1,5 @@
 import { AppText } from '@/components/AppText';
-import { Fonts } from '@/constants';
+import { Colors, Fonts, Spacing } from '@/constants';
 import { Image as ExpoImage } from 'expo-image';
 import { Image, StyleSheet, View } from 'react-native';
 import type { Profile } from '../types';
@@ -44,6 +44,7 @@ export default function ProfileHeader({ avatar, banner }: ProfileHeaderProps) {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
+    paddingBottom: 9,
   },
   banner: {
     width: '100%',
@@ -52,17 +53,17 @@ const styles = StyleSheet.create({
   },
   logoGroup: {
     position: 'absolute',
-    top: 40,
+    top: Spacing.s10,
     left: 0,
     right: 0,
     alignItems: 'center',
-    gap: 1,
+    gap: Spacing.s01,
   },
   logoText: {
     fontSize: 28,
     fontFamily: Fonts.bold,
-    color: 'white',
-    marginTop: -8,
+    color: Colors.neutral.W900,
+    marginTop: -Spacing.s03,
   },
   logo: {
     width: 24,
@@ -82,14 +83,14 @@ const styles = StyleSheet.create({
   },
   whiteFill: {
     flex: 1,
-    backgroundColor: 'white',
+    backgroundColor: Colors.neutral.W900,
   },
   avatar: {
     width: AVATAR_SIZE,
     height: AVATAR_SIZE,
     borderRadius: AVATAR_SIZE / 2,
     borderWidth: 2,
-    borderColor: 'white',
+    borderColor: Colors.neutral.W900,
     resizeMode: 'cover',
   },
 });

@@ -3,5 +3,6 @@
 // from '@/constants', to avoid circular imports.
 export * from './colors';
 export * from './fonts';
+export * from './shadows';
 export * from './spacing';
 export * from './typography';
