@@ -24,14 +24,9 @@ function setup(clientId = 'fake-client-id') {
   const sdk = jest.requireMock<typeof import('react-native-nitro-google-signin')>(
     'react-native-nitro-google-signin',
   );
-  const sdk = jest.requireMock<typeof import('react-native-nitro-google-signin')>(
-    'react-native-nitro-google-signin',
-  );
 
   const auth = jest.requireActual<typeof import('./auth')>('./auth');
-  const auth = jest.requireActual<typeof import('./auth')>('./auth');
 
-  const { CloudError } = jest.requireActual<typeof import('../errors')>('../errors');
   const { CloudError } = jest.requireActual<typeof import('../errors')>('../errors');
 
   return {
