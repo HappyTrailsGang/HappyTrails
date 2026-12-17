@@ -1,0 +1,64 @@
+// Ari 'ere. I done nicked this from the API repo. Document what changes well, as there may need to be more information that gets exchanged than we originally thought.
+
+export const Trail = {
+  PCT: 'PCT',
+  AT: 'AT',
+} as const;
+
+export type Trail = (typeof Trail)[keyof typeof Trail];
+export const trails = Object.values(Trail);
+
+export const SupportedMap = {
+  NPS: 'NPS',
+} as const;
+
+export type SupportedMap = (typeof SupportedMap)[keyof typeof SupportedMap];
+export const supportedMaps = Object.values(SupportedMap);
+
+export const PrivacyLevel = {
+  Self: 'self',
+  Tramily: 'tramily',
+  Friends: 'friends',
+  Public: 'public',
+} as const;
+
+export type PrivacyLevel = (typeof PrivacyLevel)[keyof typeof PrivacyLevel];
+export const privacyLevels = Object.values(PrivacyLevel);
+
+export interface Trek {
+  trekID: number;
+  trekLocalID?: number;
+  userID: number;
+  whichTrail: Trail;
+  whichStyle: SupportedMap;
+  privacy: PrivacyLevel;
+}
+
+export interface TrekUser {
+  userID: number;
+  email: string;
+  trailName: string;
+  // Adding new fields for frontend use
+  blurb: string;
+  avatarLink: string;
+  bannerLink: string;
+  //This last field is VERY temporary. It will be used until we can find counts of these stats from our database
+  stats: { posts: number; treks: number; tramilies: number; friends: number };
+}
+
+export interface Picture {
+  link: string;
+  date: string;
+  picID: number;
+}
+
+export interface Caption {
+  text: string;
+  picID: number;
+}
+
+export interface Post {
+  postID: number;
+  trekID: number;
+  pictures: Array<number>;
+}

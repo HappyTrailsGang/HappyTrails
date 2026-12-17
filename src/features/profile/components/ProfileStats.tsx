@@ -1,9 +1,9 @@
 import { AppText } from '@/components/AppText';
 import { Colors, Fonts, Spacing } from '@/constants';
+import type { TrekUser } from '@/types/types';
 import { StyleSheet, View } from 'react-native';
-import type { ProfileStatCounts } from '../types';
 
-export function ProfileStats({ posts, treks, tramilies, friends }: ProfileStatCounts) {
+export function ProfileStats({ posts, treks, tramilies, friends }: TrekUser['stats']) {
   const stats = [
     { label: 'Posts', value: posts },
     { label: 'Treks', value: treks },

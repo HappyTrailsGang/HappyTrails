@@ -1,19 +1,19 @@
 import { Colors, Spacing } from '@/constants';
+import type { TrekUser } from '@/types/types';
 import { StyleSheet, View } from 'react-native';
 import CurrentTreksDisplay from './components/CurrentTreksDisplay';
 import ProfileDetails from './components/ProfileDetails';
 import ProfileHeader from './components/ProfileHeader';
 import SubjectHeader from './components/SubjectHeader';
-import type { Profile } from './types';
 
 type ProfileScreenProps = {
-  profile: Profile;
+  profile: TrekUser;
 };
 
 export default function ProfileScreen({ profile }: ProfileScreenProps) {
   return (
     <View style={styles.container}>
-      <ProfileHeader avatar={profile.avatar} banner={profile.banner} />
+      <ProfileHeader avatarLink={profile.avatarLink} bannerLink={profile.bannerLink} />
       <View style={styles.scrollContainer}>
         <ProfileDetails trailName={profile.trailName} blurb={profile.blurb} stats={profile.stats} />
         <CurrentTreksDisplay />

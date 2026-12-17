@@ -1,28 +1,34 @@
-import type { Profile } from './types';
+import type { TrekUser } from '@/types/types';
 
 // Sample profiles for previewing the profile screen until real data is wired up.
 
-export const sam: Profile = {
+export const sam: TrekUser = {
+  email: 'sample@example.edu',
+  userID: 1,
   trailName: 'samwiseTheBrave',
   blurb: 'Wanderer * Dreamer * Gardener',
-  avatar: require('../../../assets/images/goofsandgaffes/sam.jpg'),
-  banner: require('../../../assets/images/goofsandgaffes/caradhras.jpg'),
+  avatarLink: 'mock://sam',
+  bannerLink: 'mock://caradhras',
   stats: { posts: 12, treks: 5, tramilies: 3, friends: 8 },
 };
 
-export const dora: Profile = {
+export const dora: TrekUser = {
+  email: 'sample@example.edu',
+  userID: 2,
   trailName: 'backpack',
   blurb: '¡Hola! Soy Dora!',
-  avatar: require('../../../assets/images/goofsandgaffes/dora.png'),
-  banner: require('../../../assets/images/goofsandgaffes/doraback.jpg'),
+  avatarLink: 'mock://dora',
+  bannerLink: 'mock://doraback',
   stats: { posts: 0, treks: 1, tramilies: 0, friends: 1 },
 };
 
-export const nimrod: Profile = {
+export const nimrod: TrekUser = {
+  email: 'sample@example.edu',
+  userID: 3,
   trailName: 'Nimrod',
   blurb: 'Huh-uh-uh-uh-uh...',
-  avatar: require('../../../assets/images/goofsandgaffes/Elmer_fudd.jpg'),
-  banner: require('../../../assets/images/goofsandgaffes/wabbitseason.jpg'),
+  avatarLink: 'mock://elmerFudd',
+  bannerLink: 'mock://wabbitseason',
   stats: { posts: 56, treks: 12, tramilies: 0, friends: 0 },
 };
 

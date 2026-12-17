@@ -1,10 +1,10 @@
 import { AppText } from '@/components/AppText';
 import { Colors, Fonts, Spacing, Typography } from '@/constants';
+import type { TrekUser } from '@/types/types';
 import { Pressable, StyleSheet, View } from 'react-native';
-import type { Profile } from '../types';
 import { ProfileStats } from './ProfileStats';
 
-type ProfileDetailsProps = Pick<Profile, 'trailName' | 'blurb' | 'stats'>;
+type ProfileDetailsProps = Pick<TrekUser, 'trailName' | 'blurb' | 'stats'>;
 
 export default function ProfileDetails({ trailName, blurb, stats }: ProfileDetailsProps) {
   function onEdit() {
@@ -51,14 +51,12 @@ const styles = StyleSheet.create({
     ...Typography.body.p2Reg,
     fontSize: 12,
     color: Colors.neutral.B700,
-    // TODO(figma): 20 is off the Spacing scale (s05 = 16, s06 = 24)
-    marginBottom: 20,
+    marginBottom: Spacing.s05,
   },
   buttonHolder: {
     flexDirection: 'row',
     alignSelf: 'stretch',
-    // TODO(figma): 20 is off the Spacing scale (s05 = 16, s06 = 24)
-    gap: 20,
+    gap: Spacing.s05,
   },
   button: {
     flex: 1,

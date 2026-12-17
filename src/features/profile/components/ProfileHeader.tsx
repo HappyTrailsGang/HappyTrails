@@ -1,8 +1,9 @@
 import { AppText } from '@/components/AppText';
 import { Colors, Fonts, Spacing } from '@/constants';
+import type { TrekUser } from '@/types/types';
+import { imageSource } from '@/utils/imageSource';
 import { Image as ExpoImage } from 'expo-image';
 import { Image, StyleSheet, View } from 'react-native';
-import type { Profile } from '../types';
 import HeaderCurve, { CURVE_HEIGHT } from './HeaderCurve';
 
 const BANNER_HEIGHT = 240;
@@ -12,12 +13,12 @@ const AVATAR_SIZE = 120;
 // bottom edge, so the whole curve sits on the image rather than on the page below.
 const AVATAR_OFFSET = CURVE_HEIGHT + AVATAR_SIZE / 2;
 
-type ProfileHeaderProps = Pick<Profile, 'avatar' | 'banner'>;
+type ProfileHeaderProps = Pick<TrekUser, 'avatarLink' | 'bannerLink'>;
 
-export default function ProfileHeader({ avatar, banner }: ProfileHeaderProps) {
+export default function ProfileHeader({ avatarLink, bannerLink }: ProfileHeaderProps) {
   return (
     <View style={styles.container}>
-      <Image source={banner} style={styles.banner} />
+      <Image source={imageSource(bannerLink)} style={styles.banner} />
 
       <View style={styles.logoGroup}>
         <ExpoImage
@@ -35,7 +36,7 @@ export default function ProfileHeader({ avatar, banner }: ProfileHeaderProps) {
           <View style={styles.whiteFill} />
         </View>
 
-        <Image source={avatar} style={styles.avatar} />
+        <Image source={imageSource(avatarLink)} style={styles.avatar} />
       </View>
     </View>
   );
