@@ -1,5 +1,5 @@
 import { Colors, Spacing } from '@/constants';
-import type { TrekUser } from '@/types/types';
+import type { Trek, TrekUser } from '@/types/types';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CurrentTreksDisplay } from './components/CurrentTreksDisplay';
@@ -9,9 +9,10 @@ import { SubjectHeader } from './components/SubjectHeader';
 
 type ProfileScreenProps = {
   profile: TrekUser;
+  currentTreks: Trek[];
 };
 
-export function ProfileScreen({ profile }: ProfileScreenProps) {
+export function ProfileScreen({ profile, currentTreks }: ProfileScreenProps) {
   const insets = useSafeAreaInsets();
 
   // TODO: navigate to the edit-profile screen once it exists
@@ -40,7 +41,7 @@ export function ProfileScreen({ profile }: ProfileScreenProps) {
           onEditPress={handleEditPress}
           onSharePress={handleSharePress}
         />
-        <CurrentTreksDisplay />
+        <CurrentTreksDisplay treks={currentTreks} />
         {/* TODO: linkTo the posts screen once it's designed */}
         <SubjectHeader title="Recent Posts" />
       </View>

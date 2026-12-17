@@ -32,6 +32,10 @@ export interface Trek {
   whichTrail: Trail;
   whichStyle: SupportedMap;
   privacy: PrivacyLevel;
+  // Adding new fields for frontend use (raise with the API team; assertTrek doesn't validate these yet).
+  // Trail name and total miles are NOT stored here; they're derived from whichTrail via TRAIL_INFO.
+  startDate: string; // ISO calendar date, e.g. '2025-04-18'
+  coverImageLink: string; // same link format as TrekUser.avatarLink (mock://, https://)
 }
 
 export interface TrekUser {
