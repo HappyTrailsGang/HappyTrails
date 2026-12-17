@@ -1,3 +1,6 @@
+// TODO: Ask design team about dark mode. This palette is light-only, so app.json pins
+// "userInterfaceStyle": "light". If a dark palette is added, flip that back to
+// "automatic" and theme off useColorScheme().
 export const Colors = {
   primary: {
     900: '#4C68D5',

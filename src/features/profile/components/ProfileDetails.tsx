@@ -4,16 +4,18 @@ import type { TrekUser } from '@/types/types';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { ProfileStats } from './ProfileStats';
 
-type ProfileDetailsProps = Pick<TrekUser, 'trailName' | 'blurb' | 'stats'>;
+type ProfileDetailsProps = Pick<TrekUser, 'trailName' | 'blurb' | 'stats'> & {
+  onEditPress: () => void;
+  onSharePress: () => void;
+};
 
-export default function ProfileDetails({ trailName, blurb, stats }: ProfileDetailsProps) {
-  function onEdit() {
-    alert('Edit profile button pressed');
-  }
-
-  function onShare() {
-    alert('Share profile button pressed');
-  }
+export function ProfileDetails({
+  trailName,
+  blurb,
+  stats,
+  onEditPress,
+  onSharePress,
+}: ProfileDetailsProps) {
   return (
     <View style={styles.container}>
       <View style={{ alignItems: 'center', gap: Spacing.s02 }}>
@@ -21,10 +23,18 @@ export default function ProfileDetails({ trailName, blurb, stats }: ProfileDetai
         <AppText style={styles.summaryBlurb}>{blurb}</AppText>
       </View>
       <View style={styles.buttonHolder}>
-        <Pressable style={styles.button} onPress={onEdit} accessibilityRole="button">
+        <Pressable
+          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+          onPress={onEditPress}
+          accessibilityRole="button"
+        >
           <AppText style={styles.label}>Edit Profile</AppText>
         </Pressable>
-        <Pressable style={styles.button} onPress={onShare} accessibilityRole="button">
+        <Pressable
+          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+          onPress={onSharePress}
+          accessibilityRole="button"
+        >
           <AppText style={styles.label}>Share Profile</AppText>
         </Pressable>
       </View>
@@ -39,7 +49,7 @@ const styles = StyleSheet.create({
     paddingTop: 0,
     paddingHorizontal: Spacing.s10,
     alignItems: 'center',
-    gap: 20,
+    gap: Spacing.s05,
     borderBottomWidth: 1,
     borderBottomColor: Colors.neutral.W400,
   },
@@ -66,6 +76,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     paddingVertical: Spacing.s02,
     alignItems: 'center',
+  },
+  buttonPressed: {
+    backgroundColor: Colors.neutral.W300,
   },
   label: {
     color: Colors.neutral.B900,

@@ -3,7 +3,7 @@ import Svg, { Path } from 'react-native-svg';
 
 export const CURVE_HEIGHT = 56;
 
-export default function HeaderCurve() {
+export function HeaderCurve() {
   return (
     <Svg width="100%" height={CURVE_HEIGHT} viewBox="0 0 390 56" preserveAspectRatio="none">
       <Path

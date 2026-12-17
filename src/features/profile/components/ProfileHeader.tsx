@@ -2,9 +2,10 @@ import { AppText } from '@/components/AppText';
 import { Colors, Fonts, Spacing } from '@/constants';
 import type { TrekUser } from '@/types/types';
 import { imageSource } from '@/utils/imageSource';
-import { Image as ExpoImage } from 'expo-image';
-import { Image, StyleSheet, View } from 'react-native';
-import HeaderCurve, { CURVE_HEIGHT } from './HeaderCurve';
+import { Image } from 'expo-image';
+import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { CURVE_HEIGHT, HeaderCurve } from './HeaderCurve';
 
 const BANNER_HEIGHT = 240;
 const AVATAR_SIZE = 120;
@@ -15,14 +16,22 @@ const AVATAR_OFFSET = CURVE_HEIGHT + AVATAR_SIZE / 2;
 
 type ProfileHeaderProps = Pick<TrekUser, 'avatarLink' | 'bannerLink'>;
 
-export default function ProfileHeader({ avatarLink, bannerLink }: ProfileHeaderProps) {
+export function ProfileHeader({ avatarLink, bannerLink }: ProfileHeaderProps) {
+  const insets = useSafeAreaInsets();
+
   return (
     <View style={styles.container}>
-      <Image source={imageSource(bannerLink)} style={styles.banner} />
+      <Image
+        source={imageSource(bannerLink)}
+        style={styles.banner}
+        contentFit="cover"
+        accessibilityLabel="Profile banner"
+      />
 
-      <View style={styles.logoGroup}>
-        <ExpoImage
-          source={require('../../../../assets/images/goofsandgaffes/trail.svg')}
+      {/* Offset by the top inset so the logo clears the status bar / notch / Dynamic Island */}
+      <View style={[styles.logoGroup, { top: insets.top + Spacing.s02 }]}>
+        <Image
+          source={require('@/assets/images/goofsandgaffes/trail.svg')}
           style={styles.logo}
           contentFit="contain"
         />
@@ -36,7 +45,12 @@ export default function ProfileHeader({ avatarLink, bannerLink }: ProfileHeaderP
           <View style={styles.whiteFill} />
         </View>
 
-        <Image source={imageSource(avatarLink)} style={styles.avatar} />
+        <Image
+          source={imageSource(avatarLink)}
+          style={styles.avatar}
+          contentFit="cover"
+          accessibilityLabel="Profile picture"
+        />
       </View>
     </View>
   );
@@ -50,11 +64,9 @@ const styles = StyleSheet.create({
   banner: {
     width: '100%',
     height: BANNER_HEIGHT,
-    resizeMode: 'cover',
   },
   logoGroup: {
     position: 'absolute',
-    top: Spacing.s10,
     left: 0,
     right: 0,
     alignItems: 'center',
@@ -92,6 +104,5 @@ const styles = StyleSheet.create({
     borderRadius: AVATAR_SIZE / 2,
     borderWidth: 2,
     borderColor: Colors.neutral.W900,
-    resizeMode: 'cover',
   },
 });

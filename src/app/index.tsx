@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 export default function Index() {
   return (
     <View style={styles.container}>
-      <AppText style={Typography.heading.h3}>Edit src/app/index.tsx to edit this screen.</AppText>
+      <AppText style={Typography.heading.h3}>HappyTrails</AppText>
       <Link href="/profile" style={styles.link}>
         Go to Profile
       </Link>

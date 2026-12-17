@@ -1,16 +1,17 @@
 import { AppText } from '@/components/AppText';
 import { Colors, Shadows, Spacing, Typography } from '@/constants';
-import { Image as ExpoImage } from 'expo-image';
+import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
-import SubjectHeader from './SubjectHeader';
+import { SubjectHeader } from './SubjectHeader';
 
-export default function CurrentTreksDisplay() {
+export function CurrentTreksDisplay() {
   return (
-    <View style={{ gap: 8 }}>
-      <SubjectHeader title="Current Treks" linkTo="./" />
+    <View style={{ gap: Spacing.s02 }}>
+      {/* TODO: linkTo the treks screen once it's designed */}
+      <SubjectHeader title="Current Treks" />
       <View style={styles.trekContainer}>
         <View style={styles.currentTrekCard}>
-          <ExpoImage
+          <Image
             source={require('@/assets/images/goofsandgaffes/caradhras.jpg')}
             style={styles.image}
             contentFit="contain"
@@ -86,7 +87,6 @@ const styles = StyleSheet.create({
   },
   traildeets: {
     ...Typography.body.p2Reg,
-    fontSize: 12,
     color: Colors.neutral.B700,
   },
 });

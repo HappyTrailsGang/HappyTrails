@@ -1,21 +1,25 @@
 import { AppText } from '@/components/AppText';
 import { Colors, Typography } from '@/constants';
-import { Link, RelativePathString } from 'expo-router';
+import { Href, Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 type SubjectHeaderProps = {
   title: string;
-  linkTo: RelativePathString;
+  // Omit until the target screen exists; "View All" then renders as plain text.
+  linkTo?: Href;
 };
 
-export default function SubjectHeader({ title, linkTo }: SubjectHeaderProps) {
+export function SubjectHeader({ title, linkTo }: SubjectHeaderProps) {
   return (
     <View style={styles.textContainer}>
       <AppText style={styles.microheader}>{title}</AppText>
-      {/* TODO: point to the treks screen once it's designed */}
-      <Link href={linkTo} style={styles.link}>
-        {'View All >'}
-      </Link>
+      {linkTo ? (
+        <Link href={linkTo} style={styles.link}>
+          {'View All >'}
+        </Link>
+      ) : (
+        <AppText style={styles.link}>{'View All >'}</AppText>
+      )}
     </View>
   );
 }
